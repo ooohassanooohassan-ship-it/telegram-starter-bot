@@ -10,7 +10,6 @@ const users = new Map();
 const predictions = new Map();
 const ADMIN_ID = 7215686418;
 
-// إعدادات مباراة اليوم (يمكنك تعديل أسماء الفرق من هنا)
 let currentMatch = {
   title: "الأهلي 🆚 الزمالك",
   reward: 20,
@@ -294,7 +293,7 @@ bot.callbackQuery("withdraw", async (ctx) => {
   await ctx.reply("اكتب تفاصيل طلب الاستبدال في رسالة واحدة.");
 });
 
-// ================= لوحة تحكم الأدمن (لتوزيع نقاط المباريات) =================
+// ================= لوحة تحكم الأدمن =================
 bot.command("admin", async (ctx) => {
   if (ctx.from.id !== ADMIN_ID) return;
 
@@ -339,3 +338,4 @@ for (const res of ["pred_1", "pred_x", "pred_2"]) {
 }
 
 // استقبال الصور وتحويلها للأدمن
+bot.on("message:photo", async (ctx) => {

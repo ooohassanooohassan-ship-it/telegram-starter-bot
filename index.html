@@ -86,13 +86,13 @@ const tg = window.Telegram && window.Telegram.WebApp; if(tg) tg.expand();
 let coins = parseInt(localStorage.getItem('coins')); if(isNaN(coins)) coins = 100;
 let tickets = parseInt(localStorage.getItem('tickets')); if(isNaN(tickets)) tickets = 3;
 let isVIP = localStorage.getItem('isVIP') === 'true';
-const games = [
+const games = new Array(
   {l:"🏴󠁧󠁢󠁥󠁮󠁧󠁿 الدوري الإنجليزي",h:"ليفربول",a:"مانشستر سيتي",o1:2.15,ox:3.40,o2:2.90},
   {l:"🇪🇸 الدوري الإسباني",h:"ريال مدريد",a:"برشلونة",o1:1.95,ox:3.60,o2:3.30},
   {l:"🇪🇬 الدوري المصري",h:"الأهلي",a:"الزمالك",o1:1.85,ox:3.20,o2:3.80},
   {l:"🇸🇦 دوري روشن",h:"الهلال",a:"النصر",o1:1.90,ox:3.50,o2:3.40},
   {l:"🇮🇹 الدوري الإيطالي",h:"إنتر ميلان",a:"يوفنتوس",o1:2.05,ox:3.10,o2:3.50}
-];
+);
 function renderGames(){
   let h=""; games.forEach(g=>{ h+=`<div class="match"><div class="league">${g.l}</div><div class="teams">${g.h} 🆚 ${g.a}</div><div class="odds"><button class="odd" onclick="bet(this,'${g.h}',${g.o1})"><span>فوز ${g.h}</span><strong>x${g.o1}</strong></button><button class="odd" onclick="bet(this,'تعادل',${g.ox})"><span>تعادل</span><strong>x${g.ox}</strong></button><button class="odd" onclick="bet(this,'${g.a}',${g.o2})"><span>فوز ${g.a}</span><strong>x${g.o2}</strong></button></div></div>`; });
   document.getElementById('matchesList').innerHTML = h;
@@ -117,7 +117,7 @@ function bet(el, team, odd){
 }
 function spin(){
   if(tickets < 1){ alert("لا تملك تذاكر!"); return; }
-  tickets -= 1; const p =; const w = p[Math.floor(Math.random()*p.length)];
+  tickets -= 1; const p = new Array(20, 50, 100, 150, 250, 500); const w = p.at(Math.floor(Math.random()*p.length));
   coins += w; sync(); alert("🎉 مبروك! ربحت "+w+" عملة!");
 }
 function reqVIP(){
@@ -133,7 +133,3 @@ function reqWithdraw(){
   coins -= m; sync(); if(tg) tg.sendData(JSON.stringify({action:"withdraw_request",address:a,amount:m}));
   msg.style.color="#39ff14"; msg.innerText="✅ تم إرسال طلب السحب بنجاح!";
 }
-renderGames(); sync();
-</script>
-</body>
-</html>

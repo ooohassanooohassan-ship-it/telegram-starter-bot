@@ -127,7 +127,6 @@
         <div>🎟 <span id="tickets">3</span> تذاكر</div>
     </div>
 
-    <!-- أزرار التنقل بين الأقسام -->
     <div class="tabs">
         <button class="tab-btn active" onclick="showTab('play', this)">🎮 اللعب</button>
         <button class="tab-btn" onclick="showTab('matches', this)">⚽ المباريات</button>
@@ -135,7 +134,6 @@
         <button class="tab-btn" onclick="showTab('withdraw', this)">💸 السحب</button>
     </div>
 
-    <!-- قسم اللعب والتعدين -->
     <div id="play" class="section active">
         <div class="card">
             <h3>⛏ التعدين اليومي</h3>
@@ -150,7 +148,6 @@
         </div>
     </div>
 
-    <!-- قسم توقعات المباريات -->
     <div id="matches" class="section">
         <div class="card">
             <h3>📅 مباريات اليوم (توقع واربح 100 عملة)</h3>
@@ -175,7 +172,6 @@
         </div>
     </div>
 
-    <!-- قسم الاشتراك في VIP -->
     <div id="vip" class="section">
         <div class="card" style="border-color: #f59e0b;">
             <h3>👑 عضوية VIP المميزة</h3>
@@ -204,7 +200,6 @@
         </div>
     </div>
 
-    <!-- قسم السحب عبر Binance -->
     <div id="withdraw" class="section">
         <div class="card">
             <h3>💸 سحب الأرباح عبر Binance</h3>
@@ -249,3 +244,9 @@
             const lastClaim = localStorage.getItem('lastClaim');
             const now = new Date().getTime();
             if (lastClaim && now - lastClaim < 86400000) {
+                alert("لقد جمعت مكافأتك اليومية بالفعل! عد غداً.");
+                return;
+            }
+            let reward = isVIP ? 100 : 50;
+            coins += reward;
+            tickets += 1;

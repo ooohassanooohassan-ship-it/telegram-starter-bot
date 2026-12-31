@@ -1,80 +1,265 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MaksabPro Football</title>
-<script src="https://telegram.org"></script>
-<style>
-body{font-family:sans-serif;background:#0d1b1e;color:#fff;margin:0;padding:15px;text-align:center}
-.card{background:#162a2f;border-radius:15px;padding:15px;margin-bottom:12px;border:1px solid #24434a}
-.stats{display:flex;justify-content:space-around;font-size:18px;font-weight:bold}
-button{background:#2ecc71;color:#000;border:none;padding:12px;border-radius:10px;font-size:15px;font-weight:bold;width:100%;margin-top:8px}
-.sec{background:#3498db;color:#fff}
-.gold{background:#f1c40f;color:#000}
-.row{display:flex;gap:5px;margin-top:8px}
-.row button{margin:0;font-size:13px;padding:10px 4px}
-#log{color:#f1c40f;font-size:14px;min-height:20px;margin-top:8px}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaksabPro Football</title>
+    <script src="https://telegram.org"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121826;
+            color: #ffffff;
+            margin: 0;
+            padding: 15px;
+            text-align: center;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #334155;
+        }
+        .balance-box {
+            display: flex;
+            justify-content: space-around;
+            background: #1e293b;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .vip-badge {
+            background: #f59e0b;
+            color: #000;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .card {
+            background: #1e293b;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #334155;
+        }
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.2s;
+        }
+        .btn-green { background: #10b981; color: white; }
+        .btn-yellow { background: #f59e0b; color: #000; }
+        .btn-blue { background: #3b82f6; color: white; }
+        .btn-vip { background: linear-gradient(90deg, #f59e0b, #d97706); color: #000; }
+        .match-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 5px;
+            margin-top: 10px;
+        }
+        .match-btn {
+            flex: 1;
+            padding: 10px 5px;
+            background: #334155;
+            color: white;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .match-btn.selected {
+            background: #3b82f6;
+            border-color: #60a5fa;
+        }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+        }
+        .tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            background: #1e293b;
+            color: #94a3b8;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .tab-btn.active {
+            background: #3b82f6;
+            color: white;
+        }
+        .section { display: none; }
+        .section.active { display: block; }
+    </style>
 </head>
 <body>
-<div class="card">
-<h2>⚽ MaksabPro Football</h2>
-<div id="log">جاهز لجمع العملات وتذاكر الروليت!</div>
-</div>
-<div class="card stats">
-<div>💰 <span id="coins">0</span> عملة</div>
-<div>🎟️ <span id="tickets">3</span> تذاكر</div>
-</div>
-<div class="card">
-<h3>⛏️ التعدين اليومي</h3>
-<button onclick="mine()">جمع 50 عملة + 1 تذكرة</button>
-</div>
-<div class="card">
-<h3>🎰 روليت الكرة (1 تذكرة)</h3>
-<button class="gold" onclick="spin()">لف العجلة الآن 🎟️</button>
-</div>
-<div class="card">
-<h3>🇪🇬 الأهلي 🆚 الزمالك</h3>
-<div class="row">
-<button class="sec" onclick="pred('الأهلي')">الأهلي</button>
-<button class="sec" onclick="pred('التعادل')">تعادل</button>
-<button class="sec" onclick="pred('الزمالك')">الزمالك</button>
-</div>
-</div>
-<div class="card">
-<h3>🇪🇺 ريال مدريد 🆚 برشلونة</h3>
-<div class="row">
-<button class="sec" onclick="pred('ريال مدريد')">الريال</button>
-<button class="sec" onclick="pred('التعادل')">تعادل</button>
-<button class="sec" onclick="pred('برشلونة')">برشلونة</button>
-</div>
-</div>
-<script>
-const tg=window.Telegram.WebApp;tg.expand();
-let coins=Number(localStorage.getItem("c")||0);
-let tickets=Number(localStorage.getItem("t")||3);
-let last=Number(localStorage.getItem("m")||0);
-function ui(m){
-document.getElementById("coins").innerText=coins;
-document.getElementById("tickets").innerText=tickets;
-if(m)document.getElementById("log").innerText=m;
-localStorage.setItem("c",coins);localStorage.setItem("t",tickets);
-}
-function mine(){
-if(Date.now()-last<3600000)return ui("⏳ ارجع بعد ساعة للتعدين مجددًا!");
-last=Date.now();localStorage.setItem("m",last);
-coins+=50;tickets+=1;ui("✅ ربحت +50 عملة و +1 تذكرة!");
-}
-function spin(){
-if(tickets<=0)return ui("❌ لا تملك تذاكر روليت!");
-tickets-=1;
-const p=new Array(20,50,100,250);
-const w=p[Math.floor(Math.random()*4)];
-coins+=w;ui("🎉 مبروك! كسبت "+w+" عملة!");
-}
-function pred(t){ui("✅ تم تسجيل توقعك: "+t+" (+100 عملة عند الفوز)");}
-ui();
-</script>
-</body>
-</html>
+
+    <div class="header">
+        <h2>⚽ MaksabPro Football <span id="vipStatus" class="vip-badge" style="display:none;">VIP 👑</span></h2>
+        <p id="welcomeText" style="color: #94a3b8; font-size: 14px;">جاهز لجمع العملات وتذاكر الروليت!</p>
+    </div>
+
+    <div class="balance-box">
+        <div>💰 <span id="coins">0</span> عملة</div>
+        <div>🎟 <span id="tickets">3</span> تذاكر</div>
+    </div>
+
+    <!-- أزرار التنقل بين الأقسام -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('play')">🎮 اللعب</button>
+        <button class="tab-btn" onclick="showTab('matches')">⚽ المباريات</button>
+        <button class="tab-btn" onclick="showTab('vip')">👑 VIP</button>
+        <button class="tab-btn" onclick="showTab('withdraw')">💸 سحب Binance</button>
+    </div>
+
+    <!-- قسم اللعب والتعدين -->
+    <div id="play" class="section active">
+        <div class="card">
+            <h3>⛏ التعدين اليومي</h3>
+            <p style="font-size: 13px; color: #94a3b8;">احصل على مكافأتك المجانية كل 24 ساعة</p>
+            <button class="btn btn-green" id="mineBtn" onclick="claimDaily()">جمع 50 عملة + 1 تذكرة</button>
+        </div>
+
+        <div class="card">
+            <h3>🎰 روليت الكرة (1 تذكرة)</h3>
+            <p style="font-size: 13px; color: #94a3b8;">اربح من 10 حتى 500 عملة في اللفة الواحدة!</p>
+            <button class="btn btn-yellow" onclick="spinRoulette()">لف العجلة الآن 🎟</button>
+        </div>
+    </div>
+
+    <!-- قسم توقعات المباريات -->
+    <div id="matches" class="section">
+        <div class="card">
+            <h3>📅 مباريات اليوم (توقع واربح 100 عملة)</h3>
+            
+            <!-- المباراة الأولى -->
+            <div style="margin-top: 15px; border-top: 1px solid #334155; padding-top: 10px;">
+                <strong>🇪🇬 الأهلي 🆚 بيراميدز</strong>
+                <div class="match-row">
+                    <button class="match-btn" onclick="vote(this, 'الأهلي')">فوز الأهلي</button>
+                    <button class="match-btn" onclick="vote(this, 'تعادل')">تعادل</button>
+                    <button class="match-btn" onclick="vote(this, 'بيراميدز')">فوز بيراميدز</button>
+                </div>
+            </div>
+
+            <!-- المباراة الثانية -->
+            <div style="margin-top: 15px; border-top: 1px solid #334155; padding-top: 10px;">
+                <strong>🇪🇸 ريال مدريد 🆚 أتلتيكو مدريد</strong>
+                <div class="match-row">
+                    <button class="match-btn" onclick="vote(this, 'الريال')">فوز الريال</button>
+                    <button class="match-btn" onclick="vote(this, 'تعادل')">تعادل</button>
+                    <button class="match-btn" onclick="vote(this, 'أتلتيكو')">فوز أتلتيكو</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- قسم الاشتراك في VIP -->
+    <div id="vip" class="section">
+        <div class="card" style="border-color: #f59e0b;">
+            <h3>👑 عضوية VIP المميزة</h3>
+            <ul style="text-align: right; font-size: 14px; line-height: 1.8; color: #e2e8f0;">
+                <li>✅ فتح بوابة السحب المباشر عبر <strong>Binance</strong>.</li>
+                <li>✅ مضاعفة أرباح التعدين اليومي (100 عملة).</li>
+                <li>✅ أولوية في مراجعة وتحويل الأرباح خلال 24 ساعة.</li>
+            </ul>
+            <p style="font-size: 14px; color: #f59e0b;">تكلفة التفعيل: <strong>5 USDT</strong> (اشتراك مدى الحياة)</p>
+            <input type="text" id="txidInput" placeholder="أدخل رقم عملية التحويل (TxID / Binance Pay ID)">
+            <button class="btn btn-vip" onclick="activateVIP()">تأكيد الاشتراك وتفعيل VIP</button>
+        </div>
+    </div>
+
+    <!-- قسم السحب عبر Binance -->
+    <div id="withdraw" class="section">
+        <div class="card">
+            <h3>💸 سحب الأرباح عبر Binance</h3>
+            <p style="font-size: 13px; color: #94a3b8;">الحد الأدنى للسحب: <strong>1000 عملة = 5 USDT</strong></p>
+            
+            <input type="text" id="binanceAddress" placeholder="أدخل Binance Pay ID أو عنوان USDT (TRC20)">
+            <input type="number" id="withdrawAmount" placeholder="عدد العملات المراد سحبها (مثال: 1000)">
+            
+            <button class="btn btn-blue" onclick="requestWithdraw()">إرسال طلب السحب الآن</button>
+            <p id="withdrawMsg" style="font-size: 13px; margin-top: 10px; color: #f87171;"></p>
+        </div>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+
+        // استرجاع البيانات المحفوظة للمستخدم
+        let coins = parseInt(localStorage.getItem('coins')) || 0;
+        let tickets = parseInt(localStorage.getItem('tickets')) || 3;
+        let isVIP = localStorage.getItem('isVIP') === 'true';
+
+        function updateUI() {
+            document.getElementById('coins').innerText = coins;
+            document.getElementById('tickets').innerText = tickets;
+            localStorage.setItem('coins', coins);
+            localStorage.setItem('tickets', tickets);
+            localStorage.setItem('isVIP', isVIP);
+
+            if (isVIP) {
+                document.getElementById('vipStatus').style.display = 'inline-block';
+            }
+        }
+
+        function showTab(tabId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function claimDaily() {
+            const lastClaim = localStorage.getItem('lastClaim');
+            const now = new Date().getTime();
+            if (lastClaim && now - lastClaim < 86400000) {
+                alert("لقد جمعت مكافأتك اليومية بالفعل! عد غداً.");
+                return;
+            }
+            let reward = isVIP ? 100 : 50;
+            coins += reward;
+            tickets += 1;
+            localStorage.setItem('lastClaim', now);
+            updateUI();
+            alert(`مبروك! حصلت على ${reward} عملة + 1 تذكرة 🎟`);
+        }
+
+        function spinRoulette() {
+            if (tickets < 1) {
+                alert("ليس لديك تذاكر كافية! اجمع التذاكر من التعدين اليومي.");
+                return;
+            }
+            tickets -= 1;
+            const prizes =;
+            const won = prizes[Math.floor(Math.random() * prizes.length)];
+            coins += won;
+            updateUI();
+            alert(`🎉 مبروك! ربحت ${won} عملة من الروليت!`);
+        }
+
+        function vote(btn, team) {
+            let siblings = btn.parentElement.children;

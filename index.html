@@ -18,95 +18,62 @@ body{font-family:sans-serif;background:#0b0e11;color:#fff;margin:0;padding:12px 
 .day{background:#11151a;border:1px solid #26313d;border-radius:12px;padding:10px 4px;opacity:.6}
 .day.active{opacity:1;border:1.5px solid #39ff14;box-shadow:0 0 10px rgba(57,255,20,.2)}
 .btn{width:100%;padding:13px;border:none;border-radius:12px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:8px}
-.btn-white{background:#fff;color:#000}
-.btn-neon{background:#39ff14;color:#000}
-.btn-gold{background:#f59e0b;color:#000}
+.btn-white{background:#fff;color:#000}.btn-neon{background:#39ff14;color:#000}.btn-gold{background:#f59e0b;color:#000}
 .match{background:#14191f;border:1px solid #222a35;border-radius:14px;padding:12px;margin-bottom:10px;text-align:right}
 .league{font-size:11px;color:#39ff14;background:rgba(57,255,20,.1);padding:2px 8px;border-radius:6px;display:inline-block;margin-bottom:6px}
 .teams{font-size:15px;font-weight:bold;margin-bottom:8px;text-align:center}
 .odds{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .odd{background:#1c242e;border:1px solid #2d3846;color:#fff;padding:8px 4px;border-radius:10px;cursor:pointer;text-align:center}
-.odd span{display:block;font-size:11px;color:#94a3b8}
-.odd strong{font-size:14px;color:#39ff14}
+.odd span{display:block;font-size:11px;color:#94a3b8}.odd strong{font-size:14px;color:#39ff14}
 .odd.sel{border-color:#39ff14;background:rgba(57,255,20,.15)}
 input{width:100%;padding:11px;margin:6px 0;border-radius:10px;border:1px solid #2d3846;background:#0b0e11;color:#fff;text-align:center}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#11151a;border-top:1px solid #222a35;display:flex;justify-content:space-around;padding:8px 0;z-index:99}
-.nav button{background:none;border:none;color:#64748b;font-size:11px;cursor:pointer}
-.nav button.active{color:#39ff14;font-weight:bold}
+.nav button{background:none;border:none;color:#64748b;font-size:11px;cursor:pointer}.nav button.active{color:#39ff14;font-weight:bold}
 .sec{display:none}.sec.active{display:block}
 </style>
 </head>
 <body>
-
 <div class="top">
   <div style="font-weight:bold">⚽ MaksabPro <span id="vipBadge" class="vip-tag" style="display:none">VIP</span></div>
-  <div style="display:flex;gap:6px">
-    <div class="pill">💰 <span id="coins" class="neon">100</span></div>
-    <div class="pill">🎟 <span id="tickets">3</span></div>
-  </div>
+  <div style="display:flex;gap:6px"><div class="pill">💰 <span id="coins" class="neon">100</span></div><div class="pill">🎟 <span id="tickets">3</span></div></div>
 </div>
-
 <div id="home" class="sec active">
   <div class="card">
-    <div style="font-size:38px">⚡</div>
-    <h3 style="margin:5px 0">مكافأتك اليومية</h3>
-    <div class="reward-box">
-      <div style="font-size:28px">⚽</div>
-      <div style="font-size:30px;font-weight:900" id="dailyVal">100</div>
-      <div class="neon" style="font-size:12px;font-weight:bold">COIN + 1 TICKET</div>
-    </div>
+    <div style="font-size:38px">⚡</div><h3 style="margin:5px 0">مكافأتك اليومية</h3>
+    <div class="reward-box"><div style="font-size:28px">⚽</div><div style="font-size:30px;font-weight:900" id="dailyVal">100</div><div class="neon" style="font-size:12px;font-weight:bold">COIN + 1 TICKET</div></div>
     <div class="days">
       <div class="day active"><div>يوم 1</div><div>💎</div><b>100</b><div class="neon" style="font-size:10px">متاح</div></div>
-      <div class="day"><div>يوم 2</div><div>🔒</div><b>200</b><div class="neon" style="font-size:10px">مقفول</div></div>
+      <div class="day"><div>يوم 2</div><div>🔒</div><b>200</b><div style="font-size:10px">مقفول</div></div>
       <div class="day"><div>يوم 3</div><div>🔒</div><b>300</b><div style="font-size:10px">مقفول</div></div>
     </div>
     <button class="btn btn-white" onclick="claimDaily()">استمر وجمع المكافأة</button>
   </div>
 </div>
-
 <div id="matches" class="sec">
-  <div class="card" style="padding:10px">
-    <div style="font-size:12px;color:#94a3b8">مبلغ الرهان بالعملات:</div>
-    <input type="number" id="stake" value="50" min="10">
-  </div>
+  <div class="card" style="padding:10px"><div style="font-size:12px;color:#94a3b8">مبلغ الرهان بالعملات:</div><input type="number" id="stake" value="50" min="10"></div>
   <div id="matchesList"></div>
 </div>
-
 <div id="roulette" class="sec">
-  <div class="card">
-    <div style="font-size:48px">🎡</div>
-    <h3>روليت الحظ</h3>
-    <p style="color:#94a3b8;font-size:13px">لف العجلة بتذكرة واحدة واربح حتى 500 عملة!</p>
-    <button class="btn btn-neon" onclick="spin()">لف الروليت الآن (1 🎟)</button>
-  </div>
+  <div class="card"><div style="font-size:48px">🎡</div><h3>روليت الحظ</h3><p style="color:#94a3b8;font-size:13px">لف العجلة بتذكرة واحدة واربح حتى 500 عملة!</p><button class="btn btn-neon" onclick="spin()">لف الروليت الآن (1 🎟)</button></div>
 </div>
-
 <div id="vip" class="sec">
   <div class="card" style="border-color:#f59e0b">
-    <h3>👑 عضوية VIP</h3>
-    <p style="font-size:13px;color:#cbd5e1">تفتح السحب المباشر على Binance وتضاعف المكافأة اليومية إلى 200 عملة.</p>
+    <h3>👑 عضوية VIP</h3><p style="font-size:13px;color:#cbd5e1">تفتح السحب المباشر على Binance وتضاعف المكافأة اليومية إلى 200 عملة.</p>
     <div style="background:#0b0e11;padding:10px;border-radius:10px;border:1px dashed #f59e0b;margin:10px 0">
-      <div style="font-size:12px;color:#94a3b8">حوّل <b>5 USDT</b> عبر Binance Pay ID:</div>
-      <div class="neon" style="font-size:17px;font-weight:bold;margin:4px 0">980363315</div>
-      <div style="font-size:11px;color:#94a3b8">أو شبكة BEP20:</div>
-      <div style="font-size:10px;word-break:break-all;color:#cbd5e1">0x06224a4180c3e5bee24ffd571f9fe48974516ac3</div>
+      <div style="font-size:12px;color:#94a3b8">حوّل <b>5 USDT</b> عبر Binance Pay ID:</div><div class="neon" style="font-size:17px;font-weight:bold;margin:4px 0">980363315</div>
+      <div style="font-size:11px;color:#94a3b8">أو شبكة BEP20:</div><div style="font-size:10px;word-break:break-all;color:#cbd5e1">0x06224a4180c3e5bee24ffd571f9fe48974516ac3</div>
     </div>
     <input type="text" id="txid" placeholder="أدخل رقم عملية التحويل (Order ID / TxID)">
     <button class="btn btn-gold" onclick="reqVIP()">تأكيد الاشتراك وتفعيل VIP</button>
   </div>
 </div>
-
 <div id="withdraw" class="sec">
   <div class="card">
-    <h3>💸 سحب الأرباح</h3>
-    <p style="font-size:12px;color:#94a3b8">الحد الأدنى: <b>1000 عملة = 5 USDT</b></p>
-    <input type="text" id="wAddr" placeholder="Binance Pay ID أو عنوان BEP20">
-    <input type="number" id="wAmt" placeholder="عدد العملات (مثال: 1000)">
-    <button class="btn btn-neon" onclick="reqWithdraw()">إرسال طلب السحب</button>
-    <p id="wMsg" style="font-size:12px;color:#f87171"></p>
+    <h3>💸 سحب الأرباح</h3><p style="font-size:12px;color:#94a3b8">الحد الأدنى: <b>1000 عملة = 5 USDT</b></p>
+    <input type="text" id="wAddr" placeholder="Binance Pay ID أو عنوان BEP20"><input type="number" id="wAmt" placeholder="عدد العملات (مثال: 1000)">
+    <button class="btn btn-neon" onclick="reqWithdraw()">إرسال طلب السحب</button><p id="wMsg" style="font-size:12px;color:#f87171"></p>
   </div>
 </div>
-
 <div class="nav">
   <button class="active" onclick="tab('home',this)">🏠<br>الرئيسية</button>
   <button onclick="tab('matches',this)">⚽<br>المباريات</button>
@@ -114,17 +81,11 @@ input{width:100%;padding:11px;margin:6px 0;border-radius:10px;border:1px solid #
   <button onclick="tab('vip',this)">👑<br>VIP</button>
   <button onclick="tab('withdraw',this)">⬆️<br>سحب</button>
 </div>
-
 <script>
-const tg = window.Telegram && window.Telegram.WebApp;
-if (tg) tg.expand();
-
-let coins = parseInt(localStorage.getItem('coins'));
-if (isNaN(coins)) coins = 100;
-let tickets = parseInt(localStorage.getItem('tickets'));
-if (isNaN(tickets)) tickets = 3;
+const tg = window.Telegram && window.Telegram.WebApp; if(tg) tg.expand();
+let coins = parseInt(localStorage.getItem('coins')); if(isNaN(coins)) coins = 100;
+let tickets = parseInt(localStorage.getItem('tickets')); if(isNaN(tickets)) tickets = 3;
 let isVIP = localStorage.getItem('isVIP') === 'true';
-
 const games = [
   {l:"🏴󠁧󠁢󠁥󠁮󠁧󠁿 الدوري الإنجليزي",h:"ليفربول",a:"مانشستر سيتي",o1:2.15,ox:3.40,o2:2.90},
   {l:"🇪🇸 الدوري الإسباني",h:"ريال مدريد",a:"برشلونة",o1:1.95,ox:3.60,o2:3.30},
@@ -132,78 +93,47 @@ const games = [
   {l:"🇸🇦 دوري روشن",h:"الهلال",a:"النصر",o1:1.90,ox:3.50,o2:3.40},
   {l:"🇮🇹 الدوري الإيطالي",h:"إنتر ميلان",a:"يوفنتوس",o1:2.05,ox:3.10,o2:3.50}
 ];
-
 function renderGames(){
-  let html = "";
-  games.forEach(g=>{
-    html += `<div class="match"><div class="league">${g.l}</div><div class="teams">${g.h} 🆚 ${g.a}</div><div class="odds">
-      <button class="odd" onclick="bet(this,'${g.h}',${g.o1})"><span>فوز ${g.h}</span><strong>x${g.o1}</strong></button>
-      <button class="odd" onclick="bet(this,'تعادل',${g.ox})"><span>تعادل</span><strong>x${g.ox}</strong></button>
-      <button class="odd" onclick="bet(this,'${g.a}',${g.o2})"><span>فوز ${g.a}</span><strong>x${g.o2}</strong></button>
-    </div></div>`;
-  });
-  document.getElementById('matchesList').innerHTML = html;
+  let h=""; games.forEach(g=>{ h+=`<div class="match"><div class="league">${g.l}</div><div class="teams">${g.h} 🆚 ${g.a}</div><div class="odds"><button class="odd" onclick="bet(this,'${g.h}',${g.o1})"><span>فوز ${g.h}</span><strong>x${g.o1}</strong></button><button class="odd" onclick="bet(this,'تعادل',${g.ox})"><span>تعادل</span><strong>x${g.ox}</strong></button><button class="odd" onclick="bet(this,'${g.a}',${g.o2})"><span>فوز ${g.a}</span><strong>x${g.o2}</strong></button></div></div>`; });
+  document.getElementById('matchesList').innerHTML = h;
 }
-
 function sync(){
-  document.getElementById('coins').innerText = coins;
-  document.getElementById('tickets').innerText = tickets;
-  localStorage.setItem('coins', coins);
-  localStorage.setItem('tickets', tickets);
-  if(isVIP){
-    document.getElementById('vipBadge').style.display='inline-block';
-    document.getElementById('dailyVal').innerText='200';
-  }
+  document.getElementById('coins').innerText = coins; document.getElementById('tickets').innerText = tickets;
+  localStorage.setItem('coins', coins); localStorage.setItem('tickets', tickets);
+  if(isVIP){ document.getElementById('vipBadge').style.display='inline-block'; document.getElementById('dailyVal').innerText='200'; }
 }
-
-function tab(id,el){
-  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
-  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  el.classList.add('active');
-}
-
+function tab(id,el){ document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active')); document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active')); document.getElementById(id).classList.add('active'); el.classList.add('active'); }
 function claimDaily(){
-  const last = localStorage.getItem('lastClaim');
-  const now = Date.now();
+  const last = localStorage.getItem('lastClaim'), now = Date.now();
   if(last && now - last < 86400000){ alert("جمعت مكافأة اليوم بالفعل! عد غداً."); return; }
-  let r = isVIP ? 200 : 100;
-  coins += r; tickets += 1;
-  localStorage.setItem('lastClaim', now);
-  sync();
-  alert("⚡ مبروك! حصلت على " + r + " عملة + 1 تذكرة.");
+  let r = isVIP ? 200 : 100; coins += r; tickets += 1; localStorage.setItem('lastClaim', now); sync(); alert("⚡ مبروك! حصلت على "+r+" عملة + 1 تذكرة.");
 }
-
 function bet(el, team, odd){
   const s = parseInt(document.getElementById('stake').value);
   if(isNaN(s) || s < 10){ alert("الحد الأدنى 10 عملات."); return; }
   if(s > coins){ alert("رصيدك لا يكفي!"); return; }
-  el.parentElement.querySelectorAll('.odd').forEach(b=>b.classList.remove('sel'));
-  el.classList.add('sel');
-  coins -= s; sync();
-  alert("✅ تم تسجيل توقعك ("+team+") بقيمة "+s+" عملة.\nالربح المحتمل: "+Math.round(s*odd)+" عملة.");
+  el.parentElement.querySelectorAll('.odd').forEach(b=>b.classList.remove('sel')); el.classList.add('sel');
+  coins -= s; sync(); alert("✅ تم تسجيل توقعك ("+team+") بقيمة "+s+" عملة.\nالربح المحتمل: "+Math.round(s*odd)+" عملة.");
 }
-
 function spin(){
   if(tickets < 1){ alert("لا تملك تذاكر!"); return; }
-  tickets -= 1;
-  const p =;
-  const w = p[Math.floor(Math.random()*p.length)];
-  coins += w; sync();
-  alert("🎉 مبروك! ربحت " + w + " عملة!");
+  tickets -= 1; const p =; const w = p[Math.floor(Math.random()*p.length)];
+  coins += w; sync(); alert("🎉 مبروك! ربحت "+w+" عملة!");
 }
-
 function reqVIP(){
-  const t = document.getElementById('txid').value.trim();
-  if(t.length < 4){ alert("أدخل رقم العملية الصحيح."); return; }
-  if(tg) tg.sendData(JSON.stringify({action:"vip_request",txid:t}));
-  alert("✅ تم إرسال طلب تفعيل VIP للإدارة!");
+  const t = document.getElementById('txid').value.trim(); if(t.length < 4){ alert("أدخل رقم العملية الصحيح."); return; }
+  if(tg) tg.sendData(JSON.stringify({action:"vip_request",txid:t})); alert("✅ تم إرسال طلب تفعيل VIP للإدارة!");
 }
-
 function reqWithdraw(){
-  const a = document.getElementById('wAddr').value.trim();
-  const m = parseInt(document.getElementById('wAmt').value);
-  const msg = document.getElementById('wMsg');
+  const a = document.getElementById('wAddr').value.trim(), m = parseInt(document.getElementById('wAmt').value), msg = document.getElementById('wMsg');
   if(!isVIP){ msg.innerText="⚠️ يجب تفعيل VIP أولاً."; return; }
   if(!a){ msg.innerText="⚠️ أدخل معرف Binance."; return; }
   if(isNaN(m) || m < 1000){ msg.innerText="⚠️ الحد الأدنى 1000 عملة."; return; }
+  if(m > coins){ msg.innerText="⚠️ رصيدك غير كافٍ."; return; }
+  coins -= m; sync(); if(tg) tg.sendData(JSON.stringify({action:"withdraw_request",address:a,amount:m}));
+  msg.style.color="#39ff14"; msg.innerText="✅ تم إرسال طلب السحب بنجاح!";
+}
+renderGames(); sync();
+</script>
+</body>
+</html>

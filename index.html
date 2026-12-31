@@ -105,6 +105,7 @@
             border-radius: 8px;
             cursor: pointer;
             font-weight: bold;
+            font-size: 13px;
         }
         .tab-btn.active {
             background: #3b82f6;
@@ -128,10 +129,10 @@
 
     <!-- أزرار التنقل بين الأقسام -->
     <div class="tabs">
-        <button class="tab-btn active" onclick="showTab('play')">🎮 اللعب</button>
-        <button class="tab-btn" onclick="showTab('matches')">⚽ المباريات</button>
-        <button class="tab-btn" onclick="showTab('vip')">👑 VIP</button>
-        <button class="tab-btn" onclick="showTab('withdraw')">💸 سحب Binance</button>
+        <button class="tab-btn active" onclick="showTab('play', this)">🎮 اللعب</button>
+        <button class="tab-btn" onclick="showTab('matches', this)">⚽ المباريات</button>
+        <button class="tab-btn" onclick="showTab('vip', this)">👑 VIP</button>
+        <button class="tab-btn" onclick="showTab('withdraw', this)">💸 السحب</button>
     </div>
 
     <!-- قسم اللعب والتعدين -->
@@ -154,7 +155,6 @@
         <div class="card">
             <h3>📅 مباريات اليوم (توقع واربح 100 عملة)</h3>
             
-            <!-- المباراة الأولى -->
             <div style="margin-top: 15px; border-top: 1px solid #334155; padding-top: 10px;">
                 <strong>🇪🇬 الأهلي 🆚 بيراميدز</strong>
                 <div class="match-row">
@@ -164,7 +164,6 @@
                 </div>
             </div>
 
-            <!-- المباراة الثانية -->
             <div style="margin-top: 15px; border-top: 1px solid #334155; padding-top: 10px;">
                 <strong>🇪🇸 ريال مدريد 🆚 أتلتيكو مدريد</strong>
                 <div class="match-row">
@@ -185,8 +184,22 @@
                 <li>✅ مضاعفة أرباح التعدين اليومي (100 عملة).</li>
                 <li>✅ أولوية في مراجعة وتحويل الأرباح خلال 24 ساعة.</li>
             </ul>
-            <p style="font-size: 14px; color: #f59e0b;">تكلفة التفعيل: <strong>5 USDT</strong> (اشتراك مدى الحياة)</p>
-            <input type="text" id="txidInput" placeholder="أدخل رقم عملية التحويل (TxID / Binance Pay ID)">
+            
+            <div style="background: #0f172a; padding: 12px; border-radius: 8px; margin: 10px 0; border: 1px dashed #f59e0b; text-align: center;">
+                <p style="font-size: 13px; color: #94a3b8; margin: 0 0 8px 0;">حوّل <strong>5 USDT</strong> (اشتراك مدى الحياة) عبر إحدى الطريقتين:</p>
+                
+                <div style="background: #1e293b; padding: 8px; border-radius: 6px; margin-bottom: 8px;">
+                    <span style="font-size: 12px; color: #f59e0b;">الطريقة الأسهل (بدون رسوم - Binance Pay ID):</span><br>
+                    <strong style="font-size: 16px; color: #10b981;">980363315</strong>
+                </div>
+
+                <div style="background: #1e293b; padding: 8px; border-radius: 6px;">
+                    <span style="font-size: 11px; color: #94a3b8;">أو عبر شبكة <strong>BEP20 (BNB Smart Chain)</strong>:</span><br>
+                    <strong style="font-size: 11px; color: #cbd5e1; word-break: break-all;">0x06224a4180c3e5bee24ffd571f9fe48974516ac3</strong>
+                </div>
+            </div>
+
+            <input type="text" id="txidInput" placeholder="أدخل رقم عملية التحويل (Order ID / TxID)">
             <button class="btn btn-vip" onclick="activateVIP()">تأكيد الاشتراك وتفعيل VIP</button>
         </div>
     </div>
@@ -197,7 +210,7 @@
             <h3>💸 سحب الأرباح عبر Binance</h3>
             <p style="font-size: 13px; color: #94a3b8;">الحد الأدنى للسحب: <strong>1000 عملة = 5 USDT</strong></p>
             
-            <input type="text" id="binanceAddress" placeholder="أدخل Binance Pay ID أو عنوان USDT (TRC20)">
+            <input type="text" id="binanceAddress" placeholder="أدخل Binance Pay ID أو عنوان USDT (BEP20)">
             <input type="number" id="withdrawAmount" placeholder="عدد العملات المراد سحبها (مثال: 1000)">
             
             <button class="btn btn-blue" onclick="requestWithdraw()">إرسال طلب السحب الآن</button>
@@ -209,7 +222,6 @@
         const tg = window.Telegram.WebApp;
         tg.expand();
 
-        // استرجاع البيانات المحفوظة للمستخدم
         let coins = parseInt(localStorage.getItem('coins')) || 0;
         let tickets = parseInt(localStorage.getItem('tickets')) || 3;
         let isVIP = localStorage.getItem('isVIP') === 'true';
@@ -226,40 +238,14 @@
             }
         }
 
-        function showTab(tabId) {
+        function showTab(tabId, btnElement) {
             document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
             document.getElementById(tabId).classList.add('active');
-            event.target.classList.add('active');
+            btnElement.classList.add('active');
         }
 
         function claimDaily() {
             const lastClaim = localStorage.getItem('lastClaim');
             const now = new Date().getTime();
             if (lastClaim && now - lastClaim < 86400000) {
-                alert("لقد جمعت مكافأتك اليومية بالفعل! عد غداً.");
-                return;
-            }
-            let reward = isVIP ? 100 : 50;
-            coins += reward;
-            tickets += 1;
-            localStorage.setItem('lastClaim', now);
-            updateUI();
-            alert(`مبروك! حصلت على ${reward} عملة + 1 تذكرة 🎟`);
-        }
-
-        function spinRoulette() {
-            if (tickets < 1) {
-                alert("ليس لديك تذاكر كافية! اجمع التذاكر من التعدين اليومي.");
-                return;
-            }
-            tickets -= 1;
-            const prizes =;
-            const won = prizes[Math.floor(Math.random() * prizes.length)];
-            coins += won;
-            updateUI();
-            alert(`🎉 مبروك! ربحت ${won} عملة من الروليت!`);
-        }
-
-        function vote(btn, team) {
-            let siblings = btn.parentElement.children;

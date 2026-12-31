@@ -57,7 +57,7 @@ input{width:100%;padding:11px;margin:6px 0;border-radius:10px;border:1px solid #
     </div>
     <div class="days">
       <div class="day active"><div>يوم 1</div><div>💎</div><b>100</b><div class="neon" style="font-size:10px">متاح</div></div>
-      <div class="day"><div>يوم 2</div><div>🔒</div><b>200</b><div style="font-size:10px">مقفول</div></div>
+      <div class="day"><div>يوم 2</div><div>🔒</div><b>200</b><div class="neon" style="font-size:10px">مقفول</div></div>
       <div class="day"><div>يوم 3</div><div>🔒</div><b>300</b><div style="font-size:10px">مقفول</div></div>
     </div>
     <button class="btn btn-white" onclick="claimDaily()">استمر وجمع المكافأة</button>
@@ -207,4 +207,3 @@ function reqWithdraw(){
   if(!isVIP){ msg.innerText="⚠️ يجب تفعيل VIP أولاً."; return; }
   if(!a){ msg.innerText="⚠️ أدخل معرف Binance."; return; }
   if(isNaN(m) || m < 1000){ msg.innerText="⚠️ الحد الأدنى 1000 عملة."; return; }
-  if(m > coins){ msg.innerText="⚠️ رصيدك غير كافٍ."; return; }

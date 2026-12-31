@@ -2,251 +2,288 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>MaksabPro Football</title>
     <script src="https://telegram.org"></script>
     <style>
+        * { box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #121826;
+            background-color: #0b0e11;
             color: #ffffff;
             margin: 0;
-            padding: 15px;
+            padding: 15px 15px 85px 15px;
             text-align: center;
         }
-        .header {
-            background: linear-gradient(135deg, #1e293b, #0f172a);
-            padding: 15px;
-            border-radius: 15px;
-            margin-bottom: 15px;
-            border: 1px solid #334155;
-        }
-        .balance-box {
+        .top-bar {
             display: flex;
-            justify-content: space-around;
-            background: #1e293b;
-            padding: 12px;
-            border-radius: 12px;
+            justify-content: space-between;
+            align-items: center;
+            background: #14191f;
+            padding: 12px 16px;
+            border-radius: 14px;
+            border: 1px solid #222a35;
             margin-bottom: 15px;
-            font-size: 18px;
-            font-weight: bold;
         }
-        .vip-badge {
-            background: #f59e0b;
-            color: #000;
-            padding: 3px 10px;
+        .balance-pill {
+            background: #1c242e;
+            padding: 6px 12px;
             border-radius: 20px;
-            font-size: 12px;
             font-weight: bold;
+            font-size: 14px;
+            border: 1px solid #2d3846;
         }
-        .card {
-            background: #1e293b;
-            padding: 15px;
-            border-radius: 15px;
-            margin-bottom: 15px;
-            border: 1px solid #334155;
-        }
-        .btn {
-            width: 100%;
-            padding: 12px;
-            border: none;
+        .neon-green { color: #39ff14; }
+        .vip-tag {
+            background: linear-gradient(45deg, #f59e0b, #fbbf24);
+            color: #000;
+            padding: 2px 8px;
             border-radius: 10px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        /* بطاقة المكافأة اليومية المشابهة للصورة */
+        .hero-card {
+            background: linear-gradient(180deg, #161d24 0%, #0f1318 100%);
+            border: 1px solid #26313d;
+            border-radius: 18px;
+            padding: 20px 15px;
+            margin-bottom: 15px;
+        }
+        .lightning-icon {
+            font-size: 42px;
+            filter: drop-shadow(0 0 12px #f59e0b);
+            margin-bottom: 5px;
+        }
+        .reward-display {
+            background: #11161c;
+            border: 1px solid #26313d;
+            border-radius: 14px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .reward-amount {
+            font-size: 32px;
+            font-weight: 900;
+            color: #ffffff;
+            margin: 5px 0;
+        }
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 15px 0;
+        }
+        .day-box {
+            background: #14191f;
+            border: 1px solid #26313d;
+            border-radius: 12px;
+            padding: 12px 5px;
+            opacity: 0.6;
+        }
+        .day-box.active {
+            opacity: 1;
+            border: 1.5px solid #39ff14;
+            box-shadow: 0 0 12px rgba(57, 255, 20, 0.2);
+            background: linear-gradient(180deg, rgba(57, 255, 20, 0.1) 0%, #14191f 100%);
+        }
+        .btn-main {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
             font-size: 16px;
             font-weight: bold;
             cursor: pointer;
-            margin-top: 8px;
-            transition: 0.2s;
-        }
-        .btn-green { background: #10b981; color: white; }
-        .btn-yellow { background: #f59e0b; color: #000; }
-        .btn-blue { background: #3b82f6; color: white; }
-        .btn-vip { background: linear-gradient(90deg, #f59e0b, #d97706); color: #000; }
-        .match-row {
-            display: flex;
-            justify-content: space-between;
-            gap: 5px;
+            background: #ffffff;
+            color: #000000;
             margin-top: 10px;
         }
-        .match-btn {
-            flex: 1;
-            padding: 10px 5px;
-            background: #334155;
-            color: white;
-            border: 1px solid #475569;
-            border-radius: 8px;
+        .btn-neon {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
             cursor: pointer;
-            font-size: 13px;
+            background: #39ff14;
+            color: #000000;
+            margin-top: 10px;
         }
-        .match-btn.selected {
-            background: #3b82f6;
-            border-color: #60a5fa;
+        /* بطاقات المباريات والنسب */
+        .match-card {
+            background: #14191f;
+            border: 1px solid #222a35;
+            border-radius: 15px;
+            padding: 14px;
+            margin-bottom: 12px;
+            text-align: right;
         }
-        input {
-            width: 90%;
-            padding: 10px;
-            margin: 8px 0;
-            border-radius: 8px;
-            border: 1px solid #475569;
-            background: #0f172a;
-            color: white;
+        .league-badge {
+            font-size: 11px;
+            color: #39ff14;
+            background: rgba(57, 255, 20, 0.1);
+            padding: 3px 8px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+        .teams-title {
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 10px;
             text-align: center;
         }
-        .tabs {
-            display: flex;
-            gap: 5px;
-            margin-bottom: 15px;
+        .odds-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
         }
-        .tab-btn {
-            flex: 1;
-            padding: 10px;
-            background: #1e293b;
-            color: #94a3b8;
-            border: none;
-            border-radius: 8px;
+        .odd-btn {
+            background: #1c242e;
+            border: 1px solid #2d3846;
+            color: #ffffff;
+            padding: 8px 4px;
+            border-radius: 10px;
             cursor: pointer;
-            font-weight: bold;
-            font-size: 13px;
+            text-align: center;
         }
-        .tab-btn.active {
-            background: #3b82f6;
+        .odd-btn span {
+            display: block;
+            font-size: 11px;
+            color: #94a3b8;
+        }
+        .odd-btn strong {
+            font-size: 14px;
+            color: #39ff14;
+        }
+        .odd-btn.selected {
+            border-color: #39ff14;
+            background: rgba(57, 255, 20, 0.15);
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 10px;
+            border: 1px solid #2d3846;
+            background: #14191f;
             color: white;
+            text-align: center;
+            font-size: 14px;
         }
+        /* شريط التنقل السفلي */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #11151a;
+            border-top: 1px solid #222a35;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 100;
+        }
+        .nav-item {
+            background: none;
+            border: none;
+            color: #64748b;
+            font-size: 11px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        .nav-item .icon { font-size: 20px; }
+        .nav-item.active { color: #39ff14; font-weight: bold; }
         .section { display: none; }
         .section.active { display: block; }
     </style>
 </head>
 <body>
 
-    <div class="header">
-        <h2>⚽ MaksabPro Football <span id="vipStatus" class="vip-badge" style="display:none;">VIP 👑</span></h2>
-        <p id="welcomeText" style="color: #94a3b8; font-size: 14px;">جاهز لجمع العملات وتذاكر الروليت!</p>
-    </div>
-
-    <div class="balance-box">
-        <div>💰 <span id="coins">0</span> عملة</div>
-        <div>🎟 <span id="tickets">3</span> تذاكر</div>
-    </div>
-
-    <div class="tabs">
-        <button class="tab-btn active" onclick="showTab('play', this)">🎮 اللعب</button>
-        <button class="tab-btn" onclick="showTab('matches', this)">⚽ المباريات</button>
-        <button class="tab-btn" onclick="showTab('vip', this)">👑 VIP</button>
-        <button class="tab-btn" onclick="showTab('withdraw', this)">💸 السحب</button>
-    </div>
-
-    <div id="play" class="section active">
-        <div class="card">
-            <h3>⛏ التعدين اليومي</h3>
-            <p style="font-size: 13px; color: #94a3b8;">احصل على مكافأتك المجانية كل 24 ساعة</p>
-            <button class="btn btn-green" id="mineBtn" onclick="claimDaily()">جمع 50 عملة + 1 تذكرة</button>
-        </div>
-
-        <div class="card">
-            <h3>🎰 روليت الكرة (1 تذكرة)</h3>
-            <p style="font-size: 13px; color: #94a3b8;">اربح من 10 حتى 500 عملة في اللفة الواحدة!</p>
-            <button class="btn btn-yellow" onclick="spinRoulette()">لف العجلة الآن 🎟</button>
+    <!-- الشريط العلوي -->
+    <div class="top-bar">
+        <div style="font-weight: bold; font-size: 15px;">⚽ MaksabPro <span id="vipBadge" class="vip-tag" style="display:none;">VIP</span></div>
+        <div style="display: flex; gap: 8px;">
+            <div class="balance-pill">💰 <span id="coins" class="neon-green">100</span></div>
+            <div class="balance-pill">🎟 <span id="tickets">3</span></div>
         </div>
     </div>
 
+    <!-- 1. قسم الرئيسية والمكافأة اليومية -->
+    <div id="home" class="section active">
+        <div class="hero-card">
+            <div class="lightning-icon">⚡</div>
+            <h2 style="margin: 5px 0;">مكافأتك اليومية</h2>
+            <div class="reward-display">
+                <div style="font-size: 32px;">⚽</div>
+                <div class="reward-amount" id="dailyAmountDisplay">100</div>
+                <div style="color: #39ff14; font-size: 12px; font-weight: bold;">COIN + 1 TICKET</div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8;">
+                <span>تقويم المكافآت</span>
+                <span class="neon-green">نظرة أسبوعية</span>
+            </div>
+
+            <div class="days-grid">
+                <div class="day-box active">
+                    <div style="font-size: 12px;">يوم 1</div>
+                    <div style="font-size: 20px; margin: 5px 0;">💎</div>
+                    <div style="font-weight: bold;">100</div>
+                    <div style="font-size: 10px; color: #39ff14;">متاح</div>
+                </div>
+                <div class="day-box">
+                    <div style="font-size: 12px;">يوم 2</div>
+                    <div style="font-size: 20px; margin: 5px 0;">🔒</div>
+                    <div style="font-weight: bold;">200</div>
+                    <div style="font-size: 10px;">مقفول</div>
+                </div>
+                <div class="day-box">
+                    <div style="font-size: 12px;">يوم 3</div>
+                    <div style="font-size: 20px; margin: 5px 0;">🔒</div>
+                    <div style="font-weight: bold;">300</div>
+                    <div style="font-size: 10px;">مقفول</div>
+                </div>
+            </div>
+
+            <button class="btn-main" onclick="claimDaily()">استمر وجمع المكافأة</button>
+        </div>
+    </div>
+
+    <!-- 2. قسم توقعات مباريات اليوم بالنسب -->
     <div id="matches" class="section">
-        <div class="card">
-            <h3>📅 مباريات اليوم (توقع واربح 100 عملة)</h3>
-            
-            <div style="margin-top: 15px; border-top: 1px solid #334155; padding-top: 10px;">
-                <strong>🇪🇬 الأهلي 🆚 بيراميدز</strong>
-                <div class="match-row">
-                    <button class="match-btn" onclick="vote(this, 'الأهلي')">فوز الأهلي</button>
-                    <button class="match-btn" onclick="vote(this, 'تعادل')">تعادل</button>
-                    <button class="match-btn" onclick="vote(this, 'بيراميدز')">فوز بيراميدز</button>
-                </div>
-            </div>
+        <div class="match-card" style="text-align: center;">
+            <label style="font-size: 13px; color: #94a3b8;">حدد مبلغ الرهان بالعملات قبل اختيار التوقع:</label>
+            <input type="number" id="betStake" value="50" min="10" placeholder="مبلغ الرهان (مثال: 50)">
+        </div>
 
-            <div style="margin-top: 15px; border-top: 1px solid #334155; padding-top: 10px;">
-                <strong>🇪🇸 ريال مدريد 🆚 أتلتيكو مدريد</strong>
-                <div class="match-row">
-                    <button class="match-btn" onclick="vote(this, 'الريال')">فوز الريال</button>
-                    <button class="match-btn" onclick="vote(this, 'تعادل')">تعادل</button>
-                    <button class="match-btn" onclick="vote(this, 'أتلتيكو')">فوز أتلتيكو</button>
-                </div>
-            </div>
+        <div id="matchesList"></div>
+    </div>
+
+    <!-- 3. قسم الروليت -->
+    <div id="roulette" class="section">
+        <div class="hero-card">
+            <div style="font-size: 50px; margin: 10px 0;">🎡</div>
+            <h2>روليت الحظ</h2>
+            <p style="color: #94a3b8; font-size: 13px;">استخدم تذكرة واحدة للف العجلة وربح ما يصل إلى 500 عملة!</p>
+            <button class="btn-neon" onclick="spinRoulette()">لف الروليت الآن (1 🎟)</button>
         </div>
     </div>
 
+    <!-- 4. قسم VIP -->
     <div id="vip" class="section">
-        <div class="card" style="border-color: #f59e0b;">
-            <h3>👑 عضوية VIP المميزة</h3>
-            <ul style="text-align: right; font-size: 14px; line-height: 1.8; color: #e2e8f0;">
-                <li>✅ فتح بوابة السحب المباشر عبر <strong>Binance</strong>.</li>
-                <li>✅ مضاعفة أرباح التعدين اليومي (100 عملة).</li>
-                <li>✅ أولوية في مراجعة وتحويل الأرباح خلال 24 ساعة.</li>
+        <div class="hero-card" style="border-color: #f59e0b;">
+            <h2>👑 عضوية VIP</h2>
+            <ul style="text-align: right; font-size: 13px; line-height: 1.8; color: #cbd5e1; padding-right: 20px;">
+                <li>فتح السحب المباشر لأرباحك على <strong>Binance</strong>.</li>
+                <li>مضاعفة المكافأة اليومية إلى <strong>200 عملة</strong>.</li>
+                <li>زيادة أرباح توقعات المباريات بنسبة 20%.</li>
             </ul>
-            
-            <div style="background: #0f172a; padding: 12px; border-radius: 8px; margin: 10px 0; border: 1px dashed #f59e0b; text-align: center;">
-                <p style="font-size: 13px; color: #94a3b8; margin: 0 0 8px 0;">حوّل <strong>5 USDT</strong> (اشتراك مدى الحياة) عبر إحدى الطريقتين:</p>
-                
-                <div style="background: #1e293b; padding: 8px; border-radius: 6px; margin-bottom: 8px;">
-                    <span style="font-size: 12px; color: #f59e0b;">الطريقة الأسهل (بدون رسوم - Binance Pay ID):</span><br>
-                    <strong style="font-size: 16px; color: #10b981;">980363315</strong>
-                </div>
 
-                <div style="background: #1e293b; padding: 8px; border-radius: 6px;">
-                    <span style="font-size: 11px; color: #94a3b8;">أو عبر شبكة <strong>BEP20 (BNB Smart Chain)</strong>:</span><br>
-                    <strong style="font-size: 11px; color: #cbd5e1; word-break: break-all;">0x06224a4180c3e5bee24ffd571f9fe48974516ac3</strong>
-                </div>
-            </div>
-
-            <input type="text" id="txidInput" placeholder="أدخل رقم عملية التحويل (Order ID / TxID)">
-            <button class="btn btn-vip" onclick="activateVIP()">تأكيد الاشتراك وتفعيل VIP</button>
-        </div>
-    </div>
-
-    <div id="withdraw" class="section">
-        <div class="card">
-            <h3>💸 سحب الأرباح عبر Binance</h3>
-            <p style="font-size: 13px; color: #94a3b8;">الحد الأدنى للسحب: <strong>1000 عملة = 5 USDT</strong></p>
-            
-            <input type="text" id="binanceAddress" placeholder="أدخل Binance Pay ID أو عنوان USDT (BEP20)">
-            <input type="number" id="withdrawAmount" placeholder="عدد العملات المراد سحبها (مثال: 1000)">
-            
-            <button class="btn btn-blue" onclick="requestWithdraw()">إرسال طلب السحب الآن</button>
-            <p id="withdrawMsg" style="font-size: 13px; margin-top: 10px; color: #f87171;"></p>
-        </div>
-    </div>
-
-    <script>
-        const tg = window.Telegram.WebApp;
-        tg.expand();
-
-        let coins = parseInt(localStorage.getItem('coins')) || 0;
-        let tickets = parseInt(localStorage.getItem('tickets')) || 3;
-        let isVIP = localStorage.getItem('isVIP') === 'true';
-
-        function updateUI() {
-            document.getElementById('coins').innerText = coins;
-            document.getElementById('tickets').innerText = tickets;
-            localStorage.setItem('coins', coins);
-            localStorage.setItem('tickets', tickets);
-            localStorage.setItem('isVIP', isVIP);
-
-            if (isVIP) {
-                document.getElementById('vipStatus').style.display = 'inline-block';
-            }
-        }
-
-        function showTab(tabId, btnElement) {
-            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById(tabId).classList.add('active');
-            btnElement.classList.add('active');
-        }
-
-        function claimDaily() {
-            const lastClaim = localStorage.getItem('lastClaim');
-            const now = new Date().getTime();
-            if (lastClaim && now - lastClaim < 86400000) {
-                alert("لقد جمعت مكافأتك اليومية بالفعل! عد غداً.");
-                return;
-            }
-            let reward = isVIP ? 100 : 50;
-            coins += reward;
-            tickets += 1;
+            <div style="background: #0b0e11; padding: 12px; border-radius: 12px; border: 1px dashed #f59e0b; margin: 12px 0;">

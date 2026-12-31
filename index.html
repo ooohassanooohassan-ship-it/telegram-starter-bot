@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaksabPro Football</title>
+<script src="https://telegram.org"></script>
+<style>
+body{font-family:sans-serif;background:#0d1b1e;color:#fff;margin:0;padding:15px;text-align:center}
+.card{background:#162a2f;border-radius:15px;padding:15px;margin-bottom:12px;border:1px solid #24434a}
+.stats{display:flex;justify-content:space-around;font-size:18px;font-weight:bold}
+button{background:#2ecc71;color:#000;border:none;padding:12px;border-radius:10px;font-size:15px;font-weight:bold;width:100%;margin-top:8px}
+.sec{background:#3498db;color:#fff}
+.gold{background:#f1c40f;color:#000}
+.row{display:flex;gap:5px;margin-top:8px}
+.row button{margin:0;font-size:13px;padding:10px 4px}
+#log{color:#f1c40f;font-size:14px;min-height:20px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>⚽ MaksabPro Football</h2>
+<div id="log">جاهز لجمع العملات وتذاكر الروليت!</div>
+</div>
+<div class="card stats">
+<div>💰 <span id="coins">0</span> عملة</div>
+<div>🎟️ <span id="tickets">3</span> تذاكر</div>
+</div>
+<div class="card">
+<h3>⛏️ التعدين اليومي</h3>
+<button onclick="mine()">جمع 50 عملة + 1 تذكرة</button>
+</div>
+<div class="card">
+<h3>🎰 روليت الكرة (1 تذكرة)</h3>
+<button class="gold" onclick="spin()">لف العجلة الآن 🎟️</button>
+</div>
+<div class="card">
+<h3>🇪🇬 الأهلي 🆚 الزمالك</h3>
+<div class="row">
+<button class="sec" onclick="pred('الأهلي')">الأهلي</button>
+<button class="sec" onclick="pred('التعادل')">تعادل</button>
+<button class="sec" onclick="pred('الزمالك')">الزمالك</button>
+</div>
+</div>
+<div class="card">
+<h3>🇪🇺 ريال مدريد 🆚 برشلونة</h3>
+<div class="row">
+<button class="sec" onclick="pred('ريال مدريد')">الريال</button>
+<button class="sec" onclick="pred('التعادل')">تعادل</button>
+<button class="sec" onclick="pred('برشلونة')">برشلونة</button>
+</div>
+</div>
+<script>
+const tg=window.Telegram.WebApp;tg.expand();
+let coins=Number(localStorage.getItem("c")||0);
+let tickets=Number(localStorage.getItem("t")||3);
+let last=Number(localStorage.getItem("m")||0);
+function ui(m){
+document.getElementById("coins").innerText=coins;
+document.getElementById("tickets").innerText=tickets;
+if(m)document.getElementById("log").innerText=m;
+localStorage.setItem("c",coins);localStorage.setItem("t",tickets);
+}
+function mine(){
+if(Date.now()-last<3600000)return ui("⏳ ارجع بعد ساعة للتعدين مجددًا!");
+last=Date.now();localStorage.setItem("m",last);
+coins+=50;tickets+=1;ui("✅ ربحت +50 عملة و +1 تذكرة!");
+}
+function spin(){
+if(tickets<=0)return ui("❌ لا تملك تذاكر روليت!");
+tickets-=1;
+const p=new Array(20,50,100,250);
+const w=p[Math.floor(Math.random()*4)];
+coins+=w;ui("🎉 مبروك! كسبت "+w+" عملة!");
+}
+function pred(t){ui("✅ تم تسجيل توقعك: "+t+" (+100 عملة عند الفوز)");}
+ui();
+</script>
+</body>
+</html>

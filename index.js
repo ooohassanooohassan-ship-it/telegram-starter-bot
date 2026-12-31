@@ -164,7 +164,7 @@ for (const dir of [
 bot.callbackQuery("game_wheel", async (ctx) => {
   const user = getUser(ctx.from.id);
   await ctx.answerCallbackQuery();
-  const prizes =;
+  const prizes = new Array(0, 2, 5, 10, 15);
   const won = prizes[Math.floor(Math.random() * prizes.length)];
 
   if (won > 0) {

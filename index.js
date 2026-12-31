@@ -10,7 +10,7 @@ const users = new Map();
 const predictions = new Map();
 const ADMIN_ID = 7215686418;
 
-let currentMatch = {
+const currentMatch = {
   title: "الأهلي 🆚 الزمالك",
   reward: 20,
   isOpen: true,
@@ -21,7 +21,7 @@ function getUser(id) {
     users.set(id, {
       balance: 0,
       daily: false,
-      watchedAds: [],
+      watchedAds: new Array(),
       referrals: 0,
       vip: false,
     });
@@ -29,7 +29,6 @@ function getUser(id) {
   return users.get(id);
 }
 
-// ================= القائمة الرئيسية =================
 bot.command("start", async (ctx) => {
   const user = getUser(ctx.from.id);
 
@@ -52,14 +51,12 @@ bot.command("start", async (ctx) => {
   );
 });
 
-// المحفظة
 bot.callbackQuery("wallet", async (ctx) => {
   const user = getUser(ctx.from.id);
   await ctx.answerCallbackQuery();
   await ctx.reply(`💰 محفظتك\nرصيدك الحالي: ${user.balance} نقطة`);
 });
 
-// المكافأة اليومية
 bot.callbackQuery("daily", async (ctx) => {
   const user = getUser(ctx.from.id);
   await ctx.answerCallbackQuery();
@@ -73,7 +70,6 @@ bot.callbackQuery("daily", async (ctx) => {
   await ctx.reply("🎁 مبروك! كسبت 10 نقاط مجانية.");
 });
 
-// ================= 1. قسم توقعات الكورة =================
 bot.callbackQuery("matches", async (ctx) => {
   await ctx.answerCallbackQuery();
 
@@ -88,27 +84,27 @@ bot.callbackQuery("matches", async (ctx) => {
     .text("فوز الفريق الثاني (2)", "pred_2");
 
   await ctx.reply(
-    `⚽ **توقعات مباريات اليوم (مجانًا)**\n\nالمباراة: **${currentMatch.title}**\nالجائزة: **${currentMatch.reward} نقطة** للتوقع الصحيح\n\nاختر توقعك الآن:`,
-    { reply_markup: keyboard, parse_mode: "Markdown" }
+    `⚽ توقعات مباريات اليوم (مجانًا)\n\nالمباراة: ${currentMatch.title}\nالجائزة: ${currentMatch.reward} نقطة للتوقع الصحيح\n\nاختر توقعك الآن:`,
+    { reply_markup: keyboard }
   );
 });
 
-for (const option of [
+const matchOptions = new Array(
   { key: "pred_1", name: "فوز الفريق الأول (1)" },
   { key: "pred_x", name: "تعادل (X)" },
-  { key: "pred_2", name: "فوز الفريق الثاني (2)" },
-]) {
+  { key: "pred_2", name: "فوز الفريق الثاني (2)" }
+);
+
+for (const option of matchOptions) {
   bot.callbackQuery(option.key, async (ctx) => {
     await ctx.answerCallbackQuery();
     predictions.set(ctx.from.id, option.key);
     await ctx.reply(
-      `✅ تم تسجيل توقعك: **${option.name}**\nسيتم إضافة ${currentMatch.reward} نقطة لحسابك فور انتهاء المباراة إذا كان توقعك صحيحًا!`,
-      { parse_mode: "Markdown" }
+      `✅ تم تسجيل توقعك: ${option.name}\nسيتم إضافة ${currentMatch.reward} نقطة لحسابك فور انتهاء المباراة إذا كان توقعك صحيحًا!`
     );
   });
 }
 
-// ================= 2. قسم الألعاب (جيم) =================
 bot.callbackQuery("games", async (ctx) => {
   await ctx.answerCallbackQuery();
   const keyboard = new InlineKeyboard()
@@ -120,13 +116,11 @@ bot.callbackQuery("games", async (ctx) => {
     .row()
     .text("🎲 رمية النرد (7 نقاط)", "game_dice");
 
-  await ctx.reply("🎮 **صالة ألعاب MaksabPro**\nاختر اللعبة وابدأ التحدي:", {
+  await ctx.reply("🎮 صالة ألعاب MaksabPro\nاختر اللعبة وابدأ التحدي:", {
     reply_markup: keyboard,
-    parse_mode: "Markdown",
   });
 });
 
-// لعبة ركلات الترجيح
 bot.callbackQuery("game_penalty", async (ctx) => {
   await ctx.answerCallbackQuery();
   const keyboard = new InlineKeyboard()
@@ -139,17 +133,18 @@ bot.callbackQuery("game_penalty", async (ctx) => {
   });
 });
 
-for (const dir of [
+const penDirs = new Array(
   { key: "pen_left", label: "اليسار" },
   { key: "pen_center", label: "الوسط" },
-  { key: "pen_right", label: "اليمين" },
-]) {
+  { key: "pen_right", label: "اليمين" }
+);
+
+for (const dir of penDirs) {
   bot.callbackQuery(dir.key, async (ctx) => {
     const user = getUser(ctx.from.id);
     await ctx.answerCallbackQuery();
-    const keeper = ["pen_left", "pen_center", "pen_right"][
-      Math.floor(Math.random() * 3)
-    ];
+    const keepers = new Array("pen_left", "pen_center", "pen_right");
+    const keeper = keepers[Math.floor(Math.random() * 3)];
 
     if (dir.key !== keeper) {
       user.balance += 8;
@@ -160,7 +155,6 @@ for (const dir of [
   });
 }
 
-// لعبة عجلة الحظ
 bot.callbackQuery("game_wheel", async (ctx) => {
   const user = getUser(ctx.from.id);
   await ctx.answerCallbackQuery();
@@ -169,15 +163,12 @@ bot.callbackQuery("game_wheel", async (ctx) => {
 
   if (won > 0) {
     user.balance += won;
-    await ctx.reply(`🎰 لفت العجلة ووقفت على **${won} نقطة**! مبروك 🎉`, {
-      parse_mode: "Markdown",
-    });
+    await ctx.reply(`🎰 لفت العجلة ووقفت على ${won} نقطة! مبروك 🎉`);
   } else {
     await ctx.reply("🎰 لفت العجلة ووقفت على (حظ أوفر)! جرب تاني.");
   }
 });
 
-// لعبة خمن الرقم
 bot.callbackQuery("game_guess", async (ctx) => {
   await ctx.answerCallbackQuery();
   const keyboard = new InlineKeyboard()
@@ -205,7 +196,6 @@ for (let i = 1; i <= 5; i++) {
   });
 }
 
-// لعبة النرد
 bot.callbackQuery("game_dice", async (ctx) => {
   const user = getUser(ctx.from.id);
   await ctx.answerCallbackQuery();
@@ -219,7 +209,6 @@ bot.callbackQuery("game_dice", async (ctx) => {
   }
 });
 
-// ================= 3. قسم الإعلانات والمهام =================
 bot.callbackQuery("ads", async (ctx) => {
   await ctx.answerCallbackQuery();
   const keyboard = new InlineKeyboard()
@@ -232,15 +221,17 @@ bot.callbackQuery("ads", async (ctx) => {
     .text("🎁 استلام مكافأة القناة (10 نقاط)", "claim_ad_2");
 
   await ctx.reply(
-    "📢 **قسم الإعلانات والمهام**\n\nافتح الإعلان أو القناة أولاً، ثم اضغط على زر استلام المكافأة لإضافة النقاط فورًا:",
-    { reply_markup: keyboard, parse_mode: "Markdown" }
+    "📢 قسم الإعلانات والمهام\n\nافتح الإعلان أو القناة أولاً، ثم اضغط على زر استلام المكافأة لإضافة النقاط فورًا:",
+    { reply_markup: keyboard }
   );
 });
 
-for (const ad of [
+const adsList = new Array(
   { key: "claim_ad_1", id: "ad1", points: 5 },
-  { key: "claim_ad_2", id: "ad2", points: 10 },
-]) {
+  { key: "claim_ad_2", id: "ad2", points: 10 }
+);
+
+for (const ad of adsList) {
   bot.callbackQuery(ad.key, async (ctx) => {
     const user = getUser(ctx.from.id);
     await ctx.answerCallbackQuery();
@@ -251,13 +242,10 @@ for (const ad of [
 
     user.watchedAds.push(ad.id);
     user.balance += ad.points;
-    await ctx.reply(`✅ تم التحقق! أُضيفت **${ad.points} نقاط** إلى محفظتك.`, {
-      parse_mode: "Markdown",
-    });
+    await ctx.reply(`✅ تم التحقق! أُضيفت ${ad.points} نقاط إلى محفظتك.`);
   });
 }
 
-// ================= قسم البرامج والدعوة والاستبدال =================
 bot.callbackQuery("apps", async (ctx) => {
   await ctx.answerCallbackQuery();
   const keyboard = new InlineKeyboard()
@@ -293,7 +281,6 @@ bot.callbackQuery("withdraw", async (ctx) => {
   await ctx.reply("اكتب تفاصيل طلب الاستبدال في رسالة واحدة.");
 });
 
-// ================= لوحة تحكم الأدمن =================
 bot.command("admin", async (ctx) => {
   if (ctx.from.id !== ADMIN_ID) return;
 
@@ -304,18 +291,22 @@ bot.command("admin", async (ctx) => {
     .text("🏆 فوز الفريق الثاني (2)", "win_pred_2");
 
   await ctx.reply(
-    `👑 **لوحة تحكم الإدارة**\n\nعدد المستخدمين الحاليين: ${users.size}\nعدد المتوقعين للمباراة: ${predictions.size}\n\nاختر النتيجة النهائية للمباراة لتوزيع النقاط تلقائيًا على الفائزين:`,
-    { reply_markup: keyboard, parse_mode: "Markdown" }
+    `👑 لوحة تحكم الإدارة\n\nعدد المستخدمين الحاليين: ${users.size}\nعدد المتوقعين للمباراة: ${predictions.size}\n\nاختر النتيجة النهائية للمباراة لتوزيع النقاط تلقائيًا على الفائزين:`,
+    { reply_markup: keyboard }
   );
 });
 
-for (const res of ["pred_1", "pred_x", "pred_2"]) {
+const winResults = new Array("pred_1", "pred_x", "pred_2");
+
+for (const res of winResults) {
   bot.callbackQuery(`win_${res}`, async (ctx) => {
     if (ctx.from.id !== ADMIN_ID) return;
     await ctx.answerCallbackQuery();
 
     let winnersCount = 0;
-    for (const [userId, userChoice] of predictions.entries()) {
+    for (const entry of predictions.entries()) {
+      const userId = entry[0];
+      const userChoice = entry[1];
       if (userChoice === res) {
         const user = getUser(userId);
         user.balance += currentMatch.reward;
@@ -331,11 +322,23 @@ for (const res of ["pred_1", "pred_x", "pred_2"]) {
 
     predictions.clear();
     await ctx.reply(
-      `✅ تم توزيع ${currentMatch.reward} نقطة تلقائيًا على **${winnersCount}** فائز وإرسال إشعار لهم!`,
-      { parse_mode: "Markdown" }
+      `✅ تم توزيع ${currentMatch.reward} نقطة تلقائيًا على ${winnersCount} فائز وإرسال إشعار لهم!`
     );
   });
 }
 
-// استقبال الصور وتحويلها للأدمن
 bot.on("message:photo", async (ctx) => {
+  await ctx.reply("✅ تم استلام الصورة وجاري مراجعتها.");
+  await ctx.forwardMessage(ADMIN_ID);
+});
+
+bot.on("message:text", async (ctx) => {
+  if (ctx.message.text.startsWith("/")) return;
+  await ctx.reply("استخدم أزرار القائمة الرئيسية ❤️");
+});
+
+bot.catch((err) => {
+  console.error("Bot error:", err);
+});
+
+bot.start();

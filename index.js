@@ -1,5 +1,13 @@
+;
+}
+import { Bot, InlineKeyboard } from "grammy";
 
-import { InlineKeyboard } from "grammy";
+const token = process.env.TELEGRAM_BOT_TOKEN || process.env.BOT_TOKEN;
+if (!token) {
+  throw new Error("Bot token is missing! Set TELEGRAM_BOT_TOKEN in Environment Variables.");
+}
+
+const bot = new Bot(token);
 
 const users = new Map();
 
@@ -125,3 +133,12 @@ export function registerCommands(bot) {
     await ctx.reply("لوحة تحكم الإدارة 👑");
   });
 }
+
+registerCommands(bot);
+
+bot.catch((err) => {
+  console.error("Bot error:", err);
+});
+
+bot.start();
+console.log("MaksabProBot is running...");

@@ -206,3 +206,5 @@ function reqWithdraw(){
   const msg = document.getElementById('wMsg');
   if(!isVIP){ msg.innerText="⚠️ يجب تفعيل VIP أولاً."; return; }
   if(!a){ msg.innerText="⚠️ أدخل معرف Binance."; return; }
+  if(isNaN(m) || m < 1000){ msg.innerText="⚠️ الحد الأدنى 1000 عملة."; return; }
+  if(m > coins){ msg.innerText="⚠️ رصيدك غير كافٍ."; return; }

@@ -131,3 +131,9 @@ function reqWithdraw(){
   if(isNaN(m) || m < 1000){ msg.innerText="⚠️ الحد الأدنى 1000 عملة."; return; }
   if(m > coins){ msg.innerText="⚠️ رصيدك غير كافٍ."; return; }
   coins -= m; sync(); if(tg) tg.sendData(JSON.stringify({action:"withdraw_request",address:a,amount:m}));
+  msg.style.color="#39ff14"; msg.innerText="✅ تم إرسال طلب السحب بنجاح!";
+}
+renderGames(); sync();
+</script>
+</body>
+</html>
